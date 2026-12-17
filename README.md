@@ -1,9 +1,9 @@
-# Jardín de girasoles
+# Me traes de cabeza
 
-Elige Plantar y después Regar en cada lugar. La cuarta flor enciende el atardecer. Toca cualquier flor para volver a leer su nota.
+Pulsa el amanecer. Arrastra la nube por los brotes o pulsa Regar tres veces. Cada girasol se puede volver a leer y la abeja entrega una invitación. Recarga para empezar de nuevo.
 
 ## Edición
 
-Cambia las frases en `notas` y los cuatro textos de los brotes.
+Edita `frases`, el texto de `<dialog>` y la respuesta de `.action`. Las flores y el paisaje son SVG originales.
 
-Los estilos, ilustraciones y controles viven en `index.html`. Guarda en UTF-8 y publica desde la raíz de `main` en GitHub Pages. Usa Tab y Enter o la pantalla táctil. Se respeta la preferencia de movimiento reducido. El repositorio es público, evita datos privados.
+El archivo `index.html` contiene las ilustraciones y la lógica. Conserva la codificación UTF-8. GitHub Pages sirve la raíz de `main`. Usa Tab y Enter para los botones. Las animaciones respetan la preferencia de movimiento reducido. Evita incluir datos privados en este repositorio público.
