@@ -96,7 +96,7 @@ function water(i){
  $('header p').textContent=frases[i];return
  }
  grown++;b.classList.add('wet');b.setAttribute('aria-label','Girasol '+(i+1));
- cloud.classList.add('flying');cloud.style.left=(18+i*32)+'%';
+ cloud.classList.add('flying');if(!dragging)cloud.style.left='50%';
  b.innerHTML='<div class="growth"><svg class="stalk" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M50 21Q38 124 51 199" stroke="#174734" stroke-width="7" fill="none"/><path d="M46 155Q4 155 6 102Q48 110 46 155M50 176Q96 167 92 124Q54 129 50 176" fill="#6eae43" stroke="#2c6441" stroke-width="2"/><path d="M14 115L45 154M86 135L53 174" stroke="#c3e46b" stroke-width="2"/></svg><svg class="head" viewBox="-50 -50 100 100">'+petalos+'<circle r="20" fill="#563319"/>'+centro+'</svg></div><div class="rain">'+Array.from({length:16},(_,j)=>'<i style="left:'+j*53%100+'%;animation-delay:'+j*.021+'s"></i>').join('')+'</div>';
  if(reduce.matches)b.querySelector('.rain').remove();else setTimeout(()=>b.querySelector('.rain')?.remove(),1300);
  $('header p').textContent=frases[i];
@@ -104,14 +104,14 @@ function water(i){
  cloud.hidden=true;bee.hidden=false;$('h1').textContent='¡Llegó correo!';bee.focus({preventScroll:true})
  }
 }
-let dragging=false,moved=false;
-cloud.onpointerdown=e=>{dragging=true;moved=false;cloud.classList.remove('flying');cloud.setPointerCapture(e.pointerId)};
+let dragging=false,moved=false,x0=0,y0=0;
+cloud.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;dragging=true;moved=false;cloud.classList.remove('flying');cloud.setPointerCapture(e.pointerId)};
 cloud.onpointermove=e=>{
- if(!dragging)return;
+ if(!dragging||(!moved&&Math.hypot(e.clientX-x0,e.clientY-y0)<12))return;
  const f=field.getBoundingClientRect(),u=Math.max(.18,Math.min(.82,(e.clientX-f.left)/f.width));
  moved=true;cloud.style.left=u*100+'%';if(e.clientY>f.top+f.height*.25){const i=Math.min(2,Math.floor(u*3));if(!plants[i].classList.contains('wet'))water(i)}
 };
-cloud.onpointerup=cloud.onpointercancel=()=>dragging=false;
+cloud.onpointerup=cloud.onpointercancel=()=>{dragging=false;if(moved){cloud.classList.add('flying');cloud.style.left='50%'}};
 cloud.onclick=e=>{if((!e.detail||!moved)&&grown<3)water(plants.findIndex(b=>!b.classList.contains('wet')))};
 bee.onclick=()=>$('dialog').showModal();
 $('.action').onclick=()=>{$('#plan').textContent='¡Pasa por tus tres!';$('dialog p').textContent='Te los doy en persona. Y si llego con las mejillas del mismo color que las fresas, tú disimula.';$('.action').hidden=true;$('form button').focus()};
